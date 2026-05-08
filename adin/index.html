@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gaming Advisor | Adin Sazić</title>
+    <style>
+        :root { 
+            --bg: #0b0c10; 
+            --card: #1f2833; 
+            --neon: #66fcf1; 
+            --text: #c5c6c7; 
+            --white: #ffffff;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body { 
+            font-family: 'Segoe UI', Roboto, sans-serif; 
+            background-color: var(--bg); 
+            color: var(--text); 
+            margin: 0; 
+            padding-top: 70px; /* Prostor za fiksni meni */
+        }
+
+        /* STAKLENA NAVIGACIJA (FIXED) */
+        nav { 
+            background: rgba(0, 0, 0, 0.85); 
+            backdrop-filter: blur(10px); 
+            padding: 15px 0; 
+            position: fixed; 
+            top: 0; 
+            width: 100%; 
+            z-index: 1000; 
+            border-bottom: 2px solid var(--neon);
+            text-align: center;
+        }
+
+        nav a { 
+            color: var(--neon); 
+            text-decoration: none; 
+            margin: 0 15px; 
+            font-weight: bold; 
+            text-transform: uppercase; 
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        nav a:hover { color: var(--white); text-shadow: 0 0 8px var(--neon); }
+
+        /* HERO SEKCIJA */
+        header { 
+            height: 50vh; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            text-align: center; 
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://unsplash.com'); 
+            background-size: cover; 
+            background-position: center;
+        }
+
+        h1 { 
+            font-size: clamp(2rem, 5vw, 3.5rem); 
+            color: var(--white); 
+            text-shadow: 0 0 20px var(--neon); 
+            margin: 0; 
+        }
+
+        .tagline { color: var(--neon); letter-spacing: 3px; font-weight: bold; margin-top: 10px; }
+
+        /* KARTICE SA ANIMACIJOM */
+        .container { max-width: 1100px; margin: auto; padding: 50px 20px; }
+        
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 30px; 
+        }
+
+        .card { 
+            background: var(--card); 
+            padding: 35px; 
+            border-radius: 20px; 
+            border: 1px solid #333;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover { 
+            transform: translateY(-12px) scale(1.03); 
+            border-color: var(--neon); 
+            box-shadow: 0 15px 30px rgba(102, 252, 241, 0.2); 
+        }
+
+        .card h3 { color: var(--white); margin-top: 0; font-size: 1.5rem; }
+
+        .btn { 
+            display: inline-block; 
+            padding: 12px 25px; 
+            border: 2px solid var(--neon); 
+            color: var(--neon); 
+            text-decoration: none; 
+            border-radius: 50px; 
+            font-weight: bold; 
+            margin-top: 20px; 
+            transition: 0.3s; 
+        }
+
+        .btn:hover { 
+            background: var(--neon); 
+            color: var(--bg); 
+            box-shadow: 0 0 20px var(--neon); 
+        }
+
+        /* KONTAKT SEKCIJA */
+        .contact-box { 
+            background: #111; 
+            border: 1px solid #222; 
+            padding: 60px 20px; 
+            border-radius: 25px; 
+            text-align: center; 
+            margin-top: 60px;
+        }
+
+        .promo-badge { 
+            background: #ff4d4d; 
+            color: white; 
+            padding: 5px 15px; 
+            border-radius: 5px; 
+            font-weight: bold; 
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .contact-link {
+            display: block;
+            max-width: 300px;
+            margin: 10px auto;
+            padding: 15px;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        footer { text-align: center; padding: 40px; opacity: 0.4; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#">Početna</a>
+        <a href="pc-lista.html">PC Lista</a>
+        <a href="ps5.html">PS5 vs PC</a>
+        <a href="optimizacija.html">Tutorijali</a>
+    </nav>
+
+    <header>
+        <h1>ADIN GAMING ADVISOR</h1>
+        <p class="tagline">HARDWARE EXPERT & OPTIMIZATION</p>
+    </header>
+
+    <div class="container">
+        <div class="grid">
+            <div class="card">
+                <h3>PC do 1000 KM</h3>
+                <p>Izaberi komponente koje daju najviše snage za tvoj budžet.</p>
+                <a href="pc-lista.html" class="btn">Pogledaj listu</a>
+            </div>
+
+            <div class="card">
+                <h3>PS5 ili Gaming PC?</h3>
+                <p>Saznaj šta je pametnija investicija za tvoje potrebe.</p>
+                <a href="ps5.html" class="btn">Vidi poređenje</a>
+            </div>
+
+            <div class="card">
+                <h3>Ubrzaj svoj PC</h3>
+                <p>Napredni trikovi za optimizaciju Windowsa i veći FPS.</p>
+                <a href="optimizacija.html" class="btn">Otvori vodič</a>
+            </div>
+        </div>
+
+        <div class="contact-box">
+            <div class="promo-badge">BESPLATNA POMOĆ (0 KM)</div>
+            <h2>ŽELIŠ DA TI JA SLOŽIM KONFIGURACIJU?</h2>
+            <p>Javi mi se direktno i uštedi novac pri kupovini hardvera.</p>
+            
+            <div style="margin-top: 30px;">
+                <a href="tel:0603464131" class="contact-link" style="background: #25D366; color: white;">📞 Nazovi/Viber: 060 34 64 131</a>
+                <a href="mailto:adinsazic@gmail.com" class="contact-link" style="background: #ea4335; color: white;">✉️ adinsazic@gmail.com</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2024 Gaming Advisor BiH | Adin Sazić
+    </footer>
+
+</body>
+</html>
